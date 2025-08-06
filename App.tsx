@@ -1,28 +1,52 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { View, Text } from 'react-native'
+import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+// Navigation
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import {NavigationContainer} from '@react-navigation/native'
+import {createNativeStackNavigator} from '@react-navigation/native-stack'
 
+//Screens
+import { About, Details, Home } from './app/screens/index'
+
+export type RootStackParamList ={
+  Home:undefined;
+  Details:{productId:string};
+  About:undefined
+
+}
+const stack = createNativeStackNavigator<RootStackParamList>()
+
+const App = () => {
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
-  );
+    <NavigationContainer>
+      <stack.Navigator initialRouteName='Home'>
+      <stack.Screen
+      name='Home'
+      component={Home}
+      options={{
+        title:'Trending products (Home)',
+      }}
+      />
+      <stack.Screen
+      name='Details'
+      component={Details}
+      options={{
+        title:'Products Details (Details)',
+      }}
+      />
+      <stack.Screen
+      name='About'
+      component={About}
+      options={{
+        title:'About products (About)',
+      }}
+      />
+      
+      </stack.Navigator>
+    </NavigationContainer>
+  )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
+export default App
