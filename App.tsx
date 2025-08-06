@@ -26,21 +26,21 @@ const App = () => {
       name='Home'
       component={Home}
       options={{
-        title:'trending products',
+        title:'Trending products (Home)',
       }}
       />
       <stack.Screen
       name='Details'
       component={Details}
       options={{
-        title:'Products Details',
+        title:'Products Details (Details)',
       }}
       />
       <stack.Screen
       name='About'
       component={About}
       options={{
-        title:'About products',
+        title:'About products (About)',
       }}
       />
       
